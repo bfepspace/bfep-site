@@ -31,7 +31,7 @@ body{
   min-height:100vh; display:flex; flex-direction:column; align-items:center;
 }
 h1,h2,h3,.disp{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:900;letter-spacing:.2px}
-.screen{display:none;width:100%;max-width:560px;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));flex:1;flex-direction:column}
+.screen{display:none;width:100%;max-width:560px;padding:calc(20px + env(safe-area-inset-top)) 16px max(calc(24px + env(safe-area-inset-bottom,0px)),56px);flex:1;flex-direction:column}
 .screen.on{display:flex}
 button{font:inherit;cursor:pointer;border:0;border-radius:16px}
 .btn{background:var(--sun);color:var(--ink);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:900;font-size:1.15rem;padding:16px 22px;box-shadow:0 5px 0 #C99521;transition:transform .08s,box-shadow .08s}
@@ -248,6 +248,14 @@ html.embedded .spk{display:none}
 
 /* FRESH v1 */
 .fresh-fact{margin:10px auto 0;max-width:30em;font-size:.92rem;line-height:1.35;opacity:.9;text-align:center}
+
+
+/* v1.82 (Аркадий 02.12): нижние кнопки не должны залезать под системную панель Android.
+   Даже если WebView не сообщает вставки (env = 0), держим минимум 56 px. */
+.screen > .btn:last-child,
+.screen .row2:last-child,
+.screen .sn-controls,
+.screen .tt-controls{margin-bottom:8px}
 
 /* ---------- Lucky Lever ---------- */
 #s-home{align-items:stretch;touch-action:manipulation}
