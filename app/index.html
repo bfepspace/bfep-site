@@ -4736,6 +4736,22 @@ document.addEventListener("keydown",e=>{
     const sel=KEY_MAIN[sc.id],b=sel&&kFirst(sel,sc);if(b){e.preventDefault();b.click()}return}
   if(!field&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const sc=kScreen();if(sc&&sc.id==="s-toast"){e.preventDefault();toastStep(e.key==="ArrowRight"?1:-1)}}
 });
+
+/* v1.83 (Аркадий 02.12): системная кнопка «Назад» больше не роняет экран.
+   Раньше обработчика не было — WebView откатывался по истории и показывал пустую страницу. */
+(function(){
+  const App = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) || null;
+  if (!App || !App.addListener) return;
+  App.addListener("backButton", function(){
+    try {
+      if (gameOpen()) { closeGame(); return; }          // из игры — в хаб
+      const on = document.querySelector(".screen.on");
+      const id = on ? on.id.replace(/^s-/, "") : "home";
+      if (id !== "home") { show("home"); return; }       // из раздела — на главную
+      App.minimizeApp ? App.minimizeApp() : App.exitApp(); // с главной — свернуть приложение
+    } catch (e) {}
+  });
+})();
 </script>
 
 </body>
