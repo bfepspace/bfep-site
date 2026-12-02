@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0F3B47">
-<meta name="generator" content="bfep-core build 2026-11-20">
+<meta name="generator" content="bfep-core build 2026-12-01">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -658,6 +658,7 @@ const SPARKS_CFG = {
     first:     {n:20, once:true, nocap:true, flat:true},// v1.48 М3: the first finished game in each game, once ever (was +50)
     daily_first:{n:20, max:1, nocap:true, flat:true},  // v1.48 М6: the first finished game of the day
     hero_gift: {n:150, ever:true, nocap:true, flat:true},// v1.48 М1: a gift right after the first hero is picked, once ever
+    tf_line:   {n:10, max:40},               // Тетрис: 10 за линию, 50 за четыре сразу (opt.n); дневной лимит общий
     task:      {n:25, max:1},                // the task of the day
     daily:     {n:20, max:1},                // today's puzzle solved
     daily_bonus:{n:10, max:1},               // …before the letter hint opened
@@ -671,6 +672,9 @@ const SPARKS_CFG = {
     report:    {n:50, max:3, nocap:true, flat:true},  // ⚑ «Report a mistake» on a card — 3 a day
     report_ok: {n:200, nocap:true, flat:true},        // the mistake is confirmed (stage 3: from the server)
     report_first:{n:300, ever:true, nocap:true, flat:true},// the first confirmed mistake, once ever
+    ref_share: {n:20,  ever:true, nocap:true, flat:true},  // v1.82 referral phase 1: +20 for sharing the invite (once ever, not doubled)
+    ref_invited:{n:100, ever:true, nocap:true, flat:true}, // v1.82 referral phase 2: +100 to the invitee who enters a friend's code (once ever)
+    ref_inviter:{n:100, ever:true, nocap:true, flat:true}, // v1.82 referral phase 2: +100 to the inviter — offline stand-in (once ever, at first share)
     act:       {n:1,  max:30},               // v1.44 (Arkady 05.11): every action in every app — a roll, a spin, a card, a finger pick,
                                              // a sound, a toast… — counted per app ('act:dice'), never for the result
   },
@@ -830,20 +834,34 @@ const Sparks = (()=>{
    it also goes to Google Analytics 4 (G-D5DJJXNQMX) when gtag is on the page or on the hub page around
    the game; nothing goes to GA for a player who said "under 13". No names, no texts — only ids and numbers.
      Track.ev(name, params) · Track.list() · Track.clear()
+   v1.77: in the store apps the same events also go to Firebase Analytics (Capacitor plugin @capacitor-firebase/analytics;
+   without the plugin nothing happens). Firebase itself logs first_open, session_start, app_remove, in_app_purchase.
+   Launch funnel on top: first_game_complete (once per phone), return_d1 / return_d7 (the app opened on day 1 / day 7
+   after the first launch, once each), pass_view, pass_try, pass_purchase. Event names ≤ 40 chars, values text or number.
    =================================================================================== */
 const Track = (()=>{
   const KEY='bfe-events', MAX=500;
   const kid=()=>{ try{ return (JSON.parse(localStorage.getItem('bfe-sparks')||'null')||{}).age==='u13'; }catch(e){ return false; } };
   function gtagFn(){ try{ if(typeof window.gtag==='function') return window.gtag; }catch(e){}
     try{ if(window.parent!==window && typeof window.parent.gtag==='function') return window.parent.gtag; }catch(e){} return null; }
+  function fbFn(){ try{ const P=window.Capacitor&&window.Capacitor.Plugins; if(P&&P.FirebaseAnalytics&&P.FirebaseAnalytics.logEvent) return P.FirebaseAnalytics; }catch(e){}
+    try{ const P=window.parent!==window&&window.parent.Capacitor&&window.parent.Capacitor.Plugins; if(P&&P.FirebaseAnalytics) return P.FirebaseAnalytics; }catch(e){} return null; }
+  function fbParams(p){ const o={}; Object.keys(p||{}).slice(0,25).forEach(k=>{ const v=p[k]; o[k.slice(0,40)] = typeof v==='number' ? v : typeof v==='boolean' ? (v?1:0) : String(v).slice(0,100); }); return o; }
+  function once(flag){ try{ if(localStorage.getItem(flag)) return false; localStorage.setItem(flag,'1'); return true; }catch(e){ return false; } }
   function ev(name, p={}){
     const e=Object.assign({e:name, t:Date.now()}, p);
     try{ let q=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(q)) q=[]; q.push(e); if(q.length>MAX) q=q.slice(-MAX);
       localStorage.setItem(KEY, JSON.stringify(q)); }catch(_){}
     try{ const g=gtagFn(); if(g && !kid()) g('event', name, p); }catch(_){}
+    try{ const f=fbFn(); if(f && !kid()) f.logEvent({name, params:fbParams(p)}).catch(()=>{}); }catch(_){}
+    if(name==='round_end' && once('bz-ev-first-game')) setTimeout(()=>ev('first_game_complete',{game:p.game||''}),0);
     try{ window.dispatchEvent(new CustomEvent('bfe:'+name, {detail:e})); }catch(_){}   // e.g. the round-rating screen listens to bfe:round_end
     return e;
   }
+  // return_d1 / return_d7: counted by calendar days on this phone from the first launch
+  try{ const DAY=864e5, d0=new Date(); d0.setHours(0,0,0,0); let f=+localStorage.getItem('bz-ev-first-day');
+    if(!f){ localStorage.setItem('bz-ev-first-day', String(+d0)); }
+    else { const d=Math.round((+d0-f)/DAY); if(d===1&&once('bz-ev-d1')) setTimeout(()=>ev('return_d1'),0); if(d===7&&once('bz-ev-d7')) setTimeout(()=>ev('return_d7'),0); } }catch(e){}
   return { ev, list(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } },
     clear(){ try{ localStorage.removeItem(KEY); }catch(e){} } };
 })();
@@ -910,7 +928,7 @@ const BOMI_HEROES = [
  ['W',BOMI_C.g,1.05,1,'laugh',[2,-3],'up',['crown'],[],'trophy',{},['champion','чемпион','Champion','campeón','champion','冠军']],
 ];
 /* hosts of the games and sections (approved by Arkady 20.10.2026) */
-const BOMI_HOSTS = {bfep:'E',bluff:'L',daily:'M',sayit:'D',bottle:'C',dice:'H',board:'A',lever:'K',words:'B',chess:'W',checkers:'U',honey:'P',cards:'S',toast:'G',sounds:'R',finger:'J',wheel:'J',crew:'F',recap:'F',invite:'F',evening:'N'};
+const BOMI_HOSTS = {bfep:'E',bluff:'L',daily:'M',sayit:'D',bottle:'C',dice:'H',board:'A',lever:'K',words:'B',chess:'W',checkers:'U',honey:'P',tetris:'P',snake:'F',cards:'S',toast:'G',sounds:'R',finger:'J',wheel:'J',crew:'F',recap:'F',invite:'F',evening:'N'};
 /* the wardrobe: 49 items of «Каталог апгрейдов» v1.3 — id, slot, tier, price in Sparks, Hero Level, flags, names [en,ru,de,es,fr,zh]
    flags: pass = Evening Pass only (not for under 13), gift = waitlist gift, season = months it is on sale (1–12) */
 const BOMI_ITEMS = [
@@ -7149,6 +7167,8 @@ const SFX=(()=>{
     duck(on){ ducked=on; try{ if(ctx&&musicGain){ musicGain.gain.cancelScheduledValues(ctx.currentTime); musicGain.gain.setValueAtTime(Math.max(musicGain.gain.value,0.0001),ctx.currentTime); musicGain.gain.exponentialRampToValueAtTime(on?.36:.9,ctx.currentTime+1); } if(audio&&!audio.paused) fadeAudio(on?.22:.55,1000); }catch(e){} },
     resume(){ try{ if(ctx&&ctx.state!=='running') ac(); if(musicOn&&audio&&audio.paused&&tracksOk!==false) audio.play().catch(()=>{}); else if(!musicOn&&S.sound&&S.music&&!document.hidden&&!ADS.showing) startMusic(); }catch(e){} },
     /* the page goes away (closing a game in the super-app, leaving the site): free the audio context */
+    /* the app goes to the background (home button, app switcher, lock): silence music and effects; resume() picks them up on return */
+    sleep(){ try{ clearInterval(fadeId); if(audio&&!audio.paused) audio.pause(); if(ctx&&ctx.state==='running') ctx.suspend().catch(()=>{}); }catch(e){} },
     close(){ try{ musicOn=false; clearInterval(musicTimer); if(audio){ audio.pause(); } if(ctx){ ctx.close().catch(()=>{}); ctx=null; } }catch(e){} },
     tap(){ pluck(N.A5,0,.12,.07); },
     correct(){ pluck(N.D4,0,.5,.2); pluck(N.Fs4,0,.5,.16); pluck(N.A4,0,.5,.16); bell(N.D6,.06,1.4,.16); bell(N.A6,.16,1.6,.09); perc(.02,'shaker',.06); },
@@ -7173,7 +7193,7 @@ function toggleSound(){
   if(typeof renderSoundBar==='function') renderSoundBar();   // the game's own "Sound on / off" choice on its home screen
   haptic();
 }
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ SFX.resume(); } });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ SFX.resume(); } else { SFX.sleep(); } });
 document.addEventListener('pointerdown',()=>SFX.resume(),true);   // a tap is when iOS lets an interrupted context resume
 window.addEventListener('pagehide',()=>SFX.close());
 window.addEventListener('focus',()=>SFX.resume());
@@ -7420,6 +7440,7 @@ async function passBuy(plan){
       let ok=false; try{ ok=await passRefresh(); }catch(e){}
       if(!ok){ S.pass={until:Date.now()+PASS_CFG.graceDays*864e5,plan,src:'store'}; save(); }
     }
+    try{ Track.ev('pass_purchase',{plan, trial:PASS.trial&&PASS.trial[plan]===true, src:PASS.mock?'mock':'store'}); }catch(e){}   // v1.77: launch funnel
     ADS.due=false; closePaywall(); haptic('success'); SFX.fanfare&&SFX.fanfare(); info(t('pass_thanks'));
   }catch(e){ adLog('purchase: '+errText(e)); if(!/cancel/i.test(errText(e))) info(t('pass_fail')); }
   finally{ PASS.busy=false; if(cur()==='s-settings') renderSettings(); }
@@ -7997,7 +8018,5 @@ function fbFlagSync(){ const b=$('fbFlag'); if(!b) return; const scr=FB_CFG.game
 
 boot();
 </script>
-<script src="/smart/banner.js"></script>
-<script src="/smart/sound.js"></script>
 </body>
 </html>
