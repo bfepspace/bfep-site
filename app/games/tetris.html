@@ -3,11 +3,11 @@
 <head><script>if(window.top===window)location.replace("../index.html?open=tetris")</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BEEZOO Tetris</title>
+<title>BEEZOO Block Drop</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0F3B47">
-<meta name="generator" content="bfep-core build 2026-12-02">
+<meta name="generator" content="bfep-core build 2026-12-03">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -296,7 +296,7 @@ html.embedded .spk{display:none}
 <!-- HOME -->
 <section class="screen on" id="s-home">
   <div class="hero">
-    <h1 class="big" data-i18n="title">Tetris</h1>
+    <h1 class="big" data-i18n="title">Block Drop</h1>
     <p class="sub" data-i18n="subtitle">Stack the blocks, clear the lines.</p>
   </div>
   <div class="tt-best" id="bestLine"></div>
@@ -1149,19 +1149,19 @@ function bomiSvg(hero, o={}){
 }
 
 /* ===== games/tetris/ui.js ===== */
-/* Tetris strings (6 languages). */
+/* Block Drop strings (6 languages). */
 const GAME_UI = {
- en:{best_short:'Best',title:'Tetris', subtitle:'Stack the blocks, clear the lines. One phone, no rush — or chase your record.', play:'Play', paused:'Paused', resume:'Continue', rules_btn:'How to play', score:'Score', lines:'Lines', level:'Level', next:'Next', again:'Play again', back:'Back', best:'Best: {n}', over:'Game over', over_line:'Score {n} · best {b}',
+ en:{best_short:'Best',title:'Block Drop', subtitle:'Stack the blocks, clear the lines. One phone, no rush — or chase your record.', play:'Play', paused:'Paused', resume:'Continue', rules_btn:'How to play', score:'Score', lines:'Lines', level:'Level', next:'Next', again:'Play again', back:'Back', best:'Best: {n}', over:'Game over', over_line:'Score {n} · best {b}',
   rules_text:'<p><b>Goal:</b> blocks fall from above. Fill a whole row and it disappears.</p><p><b>Controls:</b> ◀ ▶ move, ⟳ rotate, ⤓ drop to the bottom.</p><p><b>Levels:</b> every 10 rows the level rises and blocks fall faster.</p><p><b>End:</b> the game ends when the stack reaches the top. Your best score stays on this phone.</p>'},
- ru:{best_short:'Рекорд',title:'Тетрис', subtitle:'Ставьте блоки, убирайте линии. Один телефон, без спешки — или погоня за рекордом.', play:'Играть', paused:'Пауза', resume:'Продолжить', rules_btn:'Как играть', score:'Счёт', lines:'Линии', level:'Уровень', next:'Дальше', again:'Ещё раз', back:'Назад', best:'Рекорд: {n}', over:'Игра окончена', over_line:'Счёт {n} · рекорд {b}',
+ ru:{best_short:'Рекорд',title:'Кубики', subtitle:'Ставьте блоки, убирайте линии. Один телефон, без спешки — или погоня за рекордом.', play:'Играть', paused:'Пауза', resume:'Продолжить', rules_btn:'Как играть', score:'Счёт', lines:'Линии', level:'Уровень', next:'Дальше', again:'Ещё раз', back:'Назад', best:'Рекорд: {n}', over:'Игра окончена', over_line:'Счёт {n} · рекорд {b}',
   rules_text:'<p><b>Цель:</b> блоки падают сверху. Заполните целый ряд — он исчезает.</p><p><b>Управление:</b> ◀ ▶ — сдвиг, ⟳ — поворот, ⤓ — сбросить вниз.</p><p><b>Уровни:</b> каждые 10 линий уровень растёт, блоки падают быстрее.</p><p><b>Конец:</b> игра заканчивается, когда стопка доходит до верха. Рекорд остаётся на телефоне.</p>'},
- de:{best_short:'Rekord',title:'Tetris', subtitle:'Blöcke stapeln, Reihen räumen. Ein Handy, keine Eile – oder Jagd auf den Rekord.', play:'Spielen', paused:'Pause', resume:'Weiter', rules_btn:'So wird gespielt', score:'Punkte', lines:'Reihen', level:'Stufe', next:'Nächstes', again:'Noch mal', back:'Zurück', best:'Rekord: {n}', over:'Spiel vorbei', over_line:'Punkte {n} · Rekord {b}',
+ de:{best_short:'Rekord',title:'Blockfall', subtitle:'Blöcke stapeln, Reihen räumen. Ein Handy, keine Eile – oder Jagd auf den Rekord.', play:'Spielen', paused:'Pause', resume:'Weiter', rules_btn:'So wird gespielt', score:'Punkte', lines:'Reihen', level:'Stufe', next:'Nächstes', again:'Noch mal', back:'Zurück', best:'Rekord: {n}', over:'Spiel vorbei', over_line:'Punkte {n} · Rekord {b}',
   rules_text:'<p><b>Ziel:</b> Blöcke fallen von oben. Fülle eine ganze Reihe – sie verschwindet.</p><p><b>Steuerung:</b> ◀ ▶ verschieben, ⟳ drehen, ⤓ fallen lassen.</p><p><b>Stufen:</b> alle 10 Reihen steigt die Stufe, die Blöcke fallen schneller.</p><p><b>Ende:</b> Das Spiel endet, wenn der Stapel oben ankommt. Der Rekord bleibt auf dem Handy.</p>'},
- es:{best_short:'Récord',title:'Tetris', subtitle:'Apila bloques, borra líneas. Un móvil, sin prisa — o a por tu récord.', play:'Jugar', paused:'Pausa', resume:'Continuar', rules_btn:'Cómo se juega', score:'Puntos', lines:'Líneas', level:'Nivel', next:'Siguiente', again:'Otra vez', back:'Atrás', best:'Récord: {n}', over:'Fin del juego', over_line:'Puntos {n} · récord {b}',
+ es:{best_short:'Récord',title:'Bloques', subtitle:'Apila bloques, borra líneas. Un móvil, sin prisa — o a por tu récord.', play:'Jugar', paused:'Pausa', resume:'Continuar', rules_btn:'Cómo se juega', score:'Puntos', lines:'Líneas', level:'Nivel', next:'Siguiente', again:'Otra vez', back:'Atrás', best:'Récord: {n}', over:'Fin del juego', over_line:'Puntos {n} · récord {b}',
   rules_text:'<p><b>Objetivo:</b> los bloques caen desde arriba. Llena una fila entera y desaparece.</p><p><b>Controles:</b> ◀ ▶ mover, ⟳ girar, ⤓ soltar abajo.</p><p><b>Niveles:</b> cada 10 líneas sube el nivel y los bloques caen más rápido.</p><p><b>Final:</b> la partida acaba cuando la pila llega arriba. Tu récord se guarda en el móvil.</p>'},
- fr:{best_short:'Record',title:'Tetris', subtitle:'Empilez les blocs, effacez les lignes. Un téléphone, sans pression — ou la chasse au record.', play:'Jouer', paused:'Pause', resume:'Continuer', rules_btn:'Comment jouer', score:'Points', lines:'Lignes', level:'Niveau', next:'Suivant', again:'Rejouer', back:'Retour', best:'Record : {n}', over:'Partie terminée', over_line:'Points {n} · record {b}',
+ fr:{best_short:'Record',title:'Blocs', subtitle:'Empilez les blocs, effacez les lignes. Un téléphone, sans pression — ou la chasse au record.', play:'Jouer', paused:'Pause', resume:'Continuer', rules_btn:'Comment jouer', score:'Points', lines:'Lignes', level:'Niveau', next:'Suivant', again:'Rejouer', back:'Retour', best:'Record : {n}', over:'Partie terminée', over_line:'Points {n} · record {b}',
   rules_text:'<p><b>But :</b> les blocs tombent d’en haut. Remplissez une rangée entière : elle disparaît.</p><p><b>Commandes :</b> ◀ ▶ déplacer, ⟳ tourner, ⤓ lâcher en bas.</p><p><b>Niveaux :</b> toutes les 10 lignes, le niveau monte et les blocs tombent plus vite.</p><p><b>Fin :</b> la partie s’arrête quand la pile atteint le haut. Votre record reste sur le téléphone.</p>'},
- zh:{best_short:'纪录',title:'俄罗斯方块', subtitle:'堆叠方块，消除整行。一部手机，不着急——或者挑战自己的纪录。', play:'开始', paused:'暂停', resume:'继续', rules_btn:'怎么玩', score:'分数', lines:'行数', level:'等级', next:'下一个', again:'再来一次', back:'返回', best:'纪录：{n}', over:'游戏结束', over_line:'分数 {n} · 纪录 {b}',
+ zh:{best_short:'纪录',title:'叠叠方块', subtitle:'堆叠方块，消除整行。一部手机，不着急——或者挑战自己的纪录。', play:'开始', paused:'暂停', resume:'继续', rules_btn:'怎么玩', score:'分数', lines:'行数', level:'等级', next:'下一个', again:'再来一次', back:'返回', best:'纪录：{n}', over:'游戏结束', over_line:'分数 {n} · 纪录 {b}',
   rules_text:'<p><b>目标：</b>方块从上方落下。填满一整行，它就会消失。</p><p><b>操作：</b>◀ ▶ 移动，⟳ 旋转，⤓ 直接落下。</p><p><b>等级：</b>每消除 10 行升一级，方块下落更快。</p><p><b>结束：</b>方块堆到顶部游戏结束。纪录保存在手机上。</p>'},
 };
 
@@ -1170,7 +1170,7 @@ const GAME_UI = {
    TETRIS (BEEZOO Space) — 10×20, семь фигур, уровни и рекорд на телефоне.
    =================================================================================== */
 const GAME = {
-  id:'tetris', name:'Tetris', version:'1.0.0', adRating:'G', adScreens:[],
+  id:'tetris', name:'Block Drop', version:'1.0.0', adRating:'G', adScreens:[],
   storageKey:'bfep-tetris-v1', noPass:true, noEvening:true, rounds:false, minPlayers:1,
   home:'s-home', turnScreens:[], defaults:{ best:0 },
 
@@ -2061,13 +2061,13 @@ function openPaywall(opts={}){
 }
 /* the first finished game: show the screen on its end screen (only there — never in the middle of a game) */
 function pwAfterGame(){
-  if(GAME.noPass||PORTAL||passActive()||pwSeen()||!(PASS.plugin||PASS.mock)) return;
+  if(GAME.noPass||NOPAY||passActive()||pwSeen()||!(PASS.plugin||PASS.mock)) return;
   setTimeout(()=>{ if(passActive()||pwSeen()||$('paywall')) return; if(!adScreens().includes(cur())) return;
     pwMark(); ADS.due=false; ADS.pts=0; ADS.lastAt=Date.now();   // instead of the first ad
     openPaywall({after:true}); }, 1400);
 }
 async function startMonetization(){
-  if(GAME.noPass||PORTAL) return;   // a free utility game (Party Dice) or a portal build: no Evening Pass, no ads
+  if(GAME.noPass||NOPAY) return;   // a free utility game (Party Dice) or a portal build: no Evening Pass, no ads
   try{ await passInit(); }catch(e){}
   if(sparksOn()&&!inHub()) popGain(oneGain('pass_month', Sparks.passBonus()));   // Evening Pass: 500 Sparks once a month
   // v1.75: no Evening Pass screen at first launch any more — it comes after the first finished game (pwAfterGame)
@@ -2131,7 +2131,7 @@ function applyCosmetics(){   // first take off what is not worn, then put on wha
   const list=sparkItems(); list.filter(it=>it.id!==id).forEach(it=>{ try{ it.apply(false); }catch(e){} });
   const it=list.find(x=>x.id===id); if(it) try{ it.apply(true); }catch(e){}
 }
-const videoAllowed=()=>!PORTAL && Sparks.age()!=='u13' && (passActive() || (ADS.on && !!(ADS.mock || (Cap.AdMob && (ADS_CFG.units[PLATFORM]||{}).reward))));
+const videoAllowed=()=>!NOPAY && Sparks.age()!=='u13' && (passActive() || (ADS.on && !!(ADS.mock || (Cap.AdMob && (ADS_CFG.units[PLATFORM]||{}).reward))));
 const adNpa=()=>Sparks.age()==='u13';   // under 13: non-personalised ads only, no rewarded video
 let rewardBusy=false;
 async function sparksVideo(){
@@ -2416,7 +2416,9 @@ function askText(label){
     $('askTextNo').onclick=()=>done(''); $('askTextOk').onclick=()=>done($('askTextIn').value.trim());
   });
 }
-const PORTAL=!!window.BFEP_PORTAL;   // web build for game portals (tools/build-portal.js): no store links, no Pass, no ads
+const PORTAL=!!window.BFEP_PORTAL;
+/* BFE_FREE (03.12.2026): store release 1.0 is free — no Evening Pass, no ads, no paywall, no referral rewards. Set by tools/build-superapp.js --free */
+const NOPAY=PORTAL||!!window.BFE_FREE;   // web build for game portals (tools/build-portal.js): no store links, no Pass, no ads
 
 /* ---------------- more evening games (cross-promotion) ----------------
    Visible but quiet: a small strip on the results screen, a section in Settings,
@@ -2427,7 +2429,7 @@ function gameUrl(g){
   return SITE+'/'+g.id+'?s=xp-'+GAME.id+'-'+g.id;
 }
 /* inside BEEZOO Space: the other games of the super-app (they open in the hub); elsewhere: the store apps only (2 apps since 14.11.2026) */
-const otherGames=()=>PORTAL?[]:GAMES.filter(g=>g.id!==GAME.id&&(document.documentElement.classList.contains('embedded')?g.id!=='app':g.store!==false));
+const otherGames=()=>(PORTAL||window.BFE_FREE)?[]:GAMES.filter(g=>g.id!==GAME.id&&(document.documentElement.classList.contains('embedded')?g.id!=='app':g.store!==false));
 const gName=g=>(g.names&&g.names[LANG])||g.name;   // games without a brand name (in the super-app: Spin the Bottle, Party Dice) can be translated
 function renderPromoCard(box=$('promoCard')){
   if(!box) return;
@@ -2465,7 +2467,7 @@ function renderSettings(){
     <div class="setgroup"><h3>${esc(t('set_lang'))}</h3><div class="setlangs" id="setLangs"></div></div>
     ${sparksSection()}
     <div class="setgroup"><h3>${esc(t('set_sound'))}</h3>${toggles.map(x=>x.html).join('')}</div>
-    ${GAME.noPass||PORTAL?'':`<div class="setgroup"><h3>Evening Pass</h3>
+    ${GAME.noPass||NOPAY?'':`<div class="setgroup"><h3>Evening Pass</h3>
       ${passActive()?`<button class="setrow" id="setPass"><span class="si">🎟️</span><span class="st">Evening Pass<small>${esc(t('pass_active'))}${S.pass&&S.pass.until?' · '+new Date(S.pass.until).toLocaleDateString(LANG==='zh'?'zh-CN':LANG):''}</small></span><span class="badge go">✓</span></button>`
         :`<button class="setrow" id="setPass"><span class="si">🎟️</span><span class="st">Evening Pass<small>${esc(t('pass_desc'))}</small></span><span class="badge${PASS.plugin||PASS.mock?' go':''}">${esc(PASS.plugin||PASS.mock?t('pass_get'):t('soon'))}</span></button>`}
       <button class="setrow" id="setRestore"><span class="si">↩️</span><span class="st">${esc(t('restore'))}</span><span class="sv">›</span></button></div>
@@ -2474,7 +2476,7 @@ function renderSettings(){
     ${ADS_CFG.test&&(PLATFORM!=='web'||ADS.mock)?`<div class="setgroup"><h3>Ads test · diagnostics</h3><div class="setrow"><span class="si">🧪</span><span class="st">on: ${ADS.on} · loaded: ${ADS.loaded} · due: ${ADS.due} · points: ${ADS.pts}</span></div><div class="setrow"><span class="si">⭐</span><span class="st">review · ${esc(reviewDiag())}</span></div><button class="setrow" id="adTestNow"><span class="si">📺</span><span class="st">Show test ad now</span><span class="sv">›</span></button><pre id="adLogBox" style="white-space:pre-wrap;font-size:11px;line-height:1.35;margin:6px 4px 0;opacity:.85">${esc(ADS.log.join('\n')||'(empty)')}</pre></div>`:''}
     <div class="setgroup"><h3>${esc(t('friends'))}</h3>
       ${PORTAL?'':`<button class="setrow" id="setInvite"><span class="si">👋</span><span class="st">${esc(t('invite'))}<small>${esc(t('invite_sub'))}</small></span><span class="sv">›</span></button>`}
-      ${FEATURES.referral&&REF_CFG.endpoint&&!PORTAL&&!GAME.noPass?`<button class="setrow" id="setRefCode"><span class="si">🎁</span><span class="st">${esc(t('ref_title'))}<small>${esc(t('ref_sub',{code:refCode()}))}</small></span><span class="sv">›</span></button>
+      ${FEATURES.referral&&REF_CFG.endpoint&&!NOPAY&&!GAME.noPass?`<button class="setrow" id="setRefCode"><span class="si">🎁</span><span class="st">${esc(t('ref_title'))}<small>${esc(t('ref_sub',{code:refCode()}))}</small></span><span class="sv">›</span></button>
       <button class="setrow" id="setRefEnter"><span class="si">🔑</span><span class="st">${esc(t('ref_enter'))}</span><span class="sv">›</span></button>`:''}
       <button class="setrow" id="setNy"><span class="si">🎄</span><span class="st">${esc(t('ny_theme'))}<small>${esc(t('ny_note'))}</small></span><span class="badge${nyOn()?' go':''}">${esc(t('ny_'+(S.ny||'auto')))}</span></button></div>
     ${games?`<div class="setgroup"><h3>${esc(t('more_games'))}</h3>${games}</div>`:''}
@@ -2483,7 +2485,7 @@ function renderSettings(){
       <button class="setrow" id="setClear"><span class="si">🧹</span><span class="st">${esc(t(GAME.clearKey||'clear_scores'))}</span><span class="sv">›</span></button></div>
     <div class="setgroup"><h3>${esc(t('about'))}</h3>
       ${PLATFORM!=='web'||REVIEW.demo?`<button class="setrow" id="setRate"><span class="si">⭐</span><span class="st">${esc(t('rate_game'))}<small>${esc(t('rate_hint'))}</small></span><span class="sv">›</span></button>`:''}
-      <a class="setrow" href="privacy.html"><span class="si">🔒</span><span class="st">${esc(t('privacy'))}</span><span class="sv">›</span></a>
+      <a class="setrow" href="https://bfep.space/legal/privacy.html" target="_blank" rel="noopener"><span class="si">🔒</span><span class="st">${esc(t('privacy'))}</span><span class="sv">›</span></a>
       <a class="setrow" href="mailto:${SUPPORT}?subject=${encodeURIComponent(GAME.name+' '+ver)}"><span class="si">✉️</span><span class="st">${esc(t('support'))}<small>${SUPPORT}</small></span><span class="sv">›</span></a>
 ${PORTAL?'':`<a class="setrow" href="${SITE}" target="_blank" rel="noopener"><span class="si">🌐</span><span class="st">${esc(t('website'))}<small>bfep.space</small></span><span class="sv">›</span></a>`}
       <div class="setrow"><span class="si">ℹ️</span><span class="st">${esc(GAME.name)}<small>${esc(t('version',{v:ver}))}</small></span></div></div>

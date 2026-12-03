@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0F3B47">
-<meta name="generator" content="bfep-core build 2026-12-02">
+<meta name="generator" content="bfep-core build 2026-12-03">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -2810,13 +2810,13 @@ function openPaywall(opts={}){
 }
 /* the first finished game: show the screen on its end screen (only there — never in the middle of a game) */
 function pwAfterGame(){
-  if(GAME.noPass||PORTAL||passActive()||pwSeen()||!(PASS.plugin||PASS.mock)) return;
+  if(GAME.noPass||NOPAY||passActive()||pwSeen()||!(PASS.plugin||PASS.mock)) return;
   setTimeout(()=>{ if(passActive()||pwSeen()||$('paywall')) return; if(!adScreens().includes(cur())) return;
     pwMark(); ADS.due=false; ADS.pts=0; ADS.lastAt=Date.now();   // instead of the first ad
     openPaywall({after:true}); }, 1400);
 }
 async function startMonetization(){
-  if(GAME.noPass||PORTAL) return;   // a free utility game (Party Dice) or a portal build: no Evening Pass, no ads
+  if(GAME.noPass||NOPAY) return;   // a free utility game (Party Dice) or a portal build: no Evening Pass, no ads
   try{ await passInit(); }catch(e){}
   if(sparksOn()&&!inHub()) popGain(oneGain('pass_month', Sparks.passBonus()));   // Evening Pass: 500 Sparks once a month
   // v1.75: no Evening Pass screen at first launch any more — it comes after the first finished game (pwAfterGame)
@@ -2880,7 +2880,7 @@ function applyCosmetics(){   // first take off what is not worn, then put on wha
   const list=sparkItems(); list.filter(it=>it.id!==id).forEach(it=>{ try{ it.apply(false); }catch(e){} });
   const it=list.find(x=>x.id===id); if(it) try{ it.apply(true); }catch(e){}
 }
-const videoAllowed=()=>!PORTAL && Sparks.age()!=='u13' && (passActive() || (ADS.on && !!(ADS.mock || (Cap.AdMob && (ADS_CFG.units[PLATFORM]||{}).reward))));
+const videoAllowed=()=>!NOPAY && Sparks.age()!=='u13' && (passActive() || (ADS.on && !!(ADS.mock || (Cap.AdMob && (ADS_CFG.units[PLATFORM]||{}).reward))));
 const adNpa=()=>Sparks.age()==='u13';   // under 13: non-personalised ads only, no rewarded video
 let rewardBusy=false;
 async function sparksVideo(){
@@ -3165,7 +3165,9 @@ function askText(label){
     $('askTextNo').onclick=()=>done(''); $('askTextOk').onclick=()=>done($('askTextIn').value.trim());
   });
 }
-const PORTAL=!!window.BFEP_PORTAL;   // web build for game portals (tools/build-portal.js): no store links, no Pass, no ads
+const PORTAL=!!window.BFEP_PORTAL;
+/* BFE_FREE (03.12.2026): store release 1.0 is free — no Evening Pass, no ads, no paywall, no referral rewards. Set by tools/build-superapp.js --free */
+const NOPAY=PORTAL||!!window.BFE_FREE;   // web build for game portals (tools/build-portal.js): no store links, no Pass, no ads
 
 /* ---------------- more evening games (cross-promotion) ----------------
    Visible but quiet: a small strip on the results screen, a section in Settings,
@@ -3176,7 +3178,7 @@ function gameUrl(g){
   return SITE+'/'+g.id+'?s=xp-'+GAME.id+'-'+g.id;
 }
 /* inside BEEZOO Space: the other games of the super-app (they open in the hub); elsewhere: the store apps only (2 apps since 14.11.2026) */
-const otherGames=()=>PORTAL?[]:GAMES.filter(g=>g.id!==GAME.id&&(document.documentElement.classList.contains('embedded')?g.id!=='app':g.store!==false));
+const otherGames=()=>(PORTAL||window.BFE_FREE)?[]:GAMES.filter(g=>g.id!==GAME.id&&(document.documentElement.classList.contains('embedded')?g.id!=='app':g.store!==false));
 const gName=g=>(g.names&&g.names[LANG])||g.name;   // games without a brand name (in the super-app: Spin the Bottle, Party Dice) can be translated
 function renderPromoCard(box=$('promoCard')){
   if(!box) return;
@@ -3214,7 +3216,7 @@ function renderSettings(){
     <div class="setgroup"><h3>${esc(t('set_lang'))}</h3><div class="setlangs" id="setLangs"></div></div>
     ${sparksSection()}
     <div class="setgroup"><h3>${esc(t('set_sound'))}</h3>${toggles.map(x=>x.html).join('')}</div>
-    ${GAME.noPass||PORTAL?'':`<div class="setgroup"><h3>Evening Pass</h3>
+    ${GAME.noPass||NOPAY?'':`<div class="setgroup"><h3>Evening Pass</h3>
       ${passActive()?`<button class="setrow" id="setPass"><span class="si">🎟️</span><span class="st">Evening Pass<small>${esc(t('pass_active'))}${S.pass&&S.pass.until?' · '+new Date(S.pass.until).toLocaleDateString(LANG==='zh'?'zh-CN':LANG):''}</small></span><span class="badge go">✓</span></button>`
         :`<button class="setrow" id="setPass"><span class="si">🎟️</span><span class="st">Evening Pass<small>${esc(t('pass_desc'))}</small></span><span class="badge${PASS.plugin||PASS.mock?' go':''}">${esc(PASS.plugin||PASS.mock?t('pass_get'):t('soon'))}</span></button>`}
       <button class="setrow" id="setRestore"><span class="si">↩️</span><span class="st">${esc(t('restore'))}</span><span class="sv">›</span></button></div>
@@ -3223,7 +3225,7 @@ function renderSettings(){
     ${ADS_CFG.test&&(PLATFORM!=='web'||ADS.mock)?`<div class="setgroup"><h3>Ads test · diagnostics</h3><div class="setrow"><span class="si">🧪</span><span class="st">on: ${ADS.on} · loaded: ${ADS.loaded} · due: ${ADS.due} · points: ${ADS.pts}</span></div><div class="setrow"><span class="si">⭐</span><span class="st">review · ${esc(reviewDiag())}</span></div><button class="setrow" id="adTestNow"><span class="si">📺</span><span class="st">Show test ad now</span><span class="sv">›</span></button><pre id="adLogBox" style="white-space:pre-wrap;font-size:11px;line-height:1.35;margin:6px 4px 0;opacity:.85">${esc(ADS.log.join('\n')||'(empty)')}</pre></div>`:''}
     <div class="setgroup"><h3>${esc(t('friends'))}</h3>
       ${PORTAL?'':`<button class="setrow" id="setInvite"><span class="si">👋</span><span class="st">${esc(t('invite'))}<small>${esc(t('invite_sub'))}</small></span><span class="sv">›</span></button>`}
-      ${FEATURES.referral&&REF_CFG.endpoint&&!PORTAL&&!GAME.noPass?`<button class="setrow" id="setRefCode"><span class="si">🎁</span><span class="st">${esc(t('ref_title'))}<small>${esc(t('ref_sub',{code:refCode()}))}</small></span><span class="sv">›</span></button>
+      ${FEATURES.referral&&REF_CFG.endpoint&&!NOPAY&&!GAME.noPass?`<button class="setrow" id="setRefCode"><span class="si">🎁</span><span class="st">${esc(t('ref_title'))}<small>${esc(t('ref_sub',{code:refCode()}))}</small></span><span class="sv">›</span></button>
       <button class="setrow" id="setRefEnter"><span class="si">🔑</span><span class="st">${esc(t('ref_enter'))}</span><span class="sv">›</span></button>`:''}
       <button class="setrow" id="setNy"><span class="si">🎄</span><span class="st">${esc(t('ny_theme'))}<small>${esc(t('ny_note'))}</small></span><span class="badge${nyOn()?' go':''}">${esc(t('ny_'+(S.ny||'auto')))}</span></button></div>
     ${games?`<div class="setgroup"><h3>${esc(t('more_games'))}</h3>${games}</div>`:''}
@@ -3232,7 +3234,7 @@ function renderSettings(){
       <button class="setrow" id="setClear"><span class="si">🧹</span><span class="st">${esc(t(GAME.clearKey||'clear_scores'))}</span><span class="sv">›</span></button></div>
     <div class="setgroup"><h3>${esc(t('about'))}</h3>
       ${PLATFORM!=='web'||REVIEW.demo?`<button class="setrow" id="setRate"><span class="si">⭐</span><span class="st">${esc(t('rate_game'))}<small>${esc(t('rate_hint'))}</small></span><span class="sv">›</span></button>`:''}
-      <a class="setrow" href="privacy.html"><span class="si">🔒</span><span class="st">${esc(t('privacy'))}</span><span class="sv">›</span></a>
+      <a class="setrow" href="https://bfep.space/legal/privacy.html" target="_blank" rel="noopener"><span class="si">🔒</span><span class="st">${esc(t('privacy'))}</span><span class="sv">›</span></a>
       <a class="setrow" href="mailto:${SUPPORT}?subject=${encodeURIComponent(GAME.name+' '+ver)}"><span class="si">✉️</span><span class="st">${esc(t('support'))}<small>${SUPPORT}</small></span><span class="sv">›</span></a>
 ${PORTAL?'':`<a class="setrow" href="${SITE}" target="_blank" rel="noopener"><span class="si">🌐</span><span class="st">${esc(t('website'))}<small>bfep.space</small></span><span class="sv">›</span></a>`}
       <div class="setrow"><span class="si">ℹ️</span><span class="st">${esc(GAME.name)}<small>${esc(t('version',{v:ver}))}</small></span></div></div>
