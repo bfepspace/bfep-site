@@ -894,7 +894,7 @@ const BZREF = (()=>{
     /* the text that travels with the invite */
     PLAY,
     /* v3.7.8 (Arkadii 10.12): English-only invite with the real gift and a direct Google Play link */
-    inviteText(lang){ const c=this.code(); if(lang==='ru') return '🎲 Смотри, идеальное приложение для вечеров с друзьями: BEEZOO Space. 15 игр в одном: Bluff Night, Pass the Word, шахматы, судоку и другие. Один телефон, играет вся компания!\n\n🗓 Давай сыграем вместе, когда увидимся! Установи заранее (это бесплатно), чтобы сразу начать.\n\n👉 '+PLAY; return '🎲 Found the perfect app for evenings with friends: BEEZOO Space. 15 games in one: Bluff Night, Pass the Word, chess, sudoku and more. One phone, the whole company plays!\n\n🗓 Let\'s play it together next time we meet! Install it now (it\'s free) so we can start right away.\n\n👉 '+PLAY; },
+    inviteText(lang){ const c=this.code(); if(lang==='ru') return '🎲 Смотри, идеальное приложение для вечеров с друзьями: BEEZOO Space. 15 игр в одном: Bluff Night, Pass the Word, шахматы, судоку и другие. Один телефон, играет вся компания!\n\n🗓 Давай сыграем вместе, когда увидимся! Установи заранее, это бесплатно:\n\n🌐 Онлайн: https://bfep.space\n🍏 iPhone: https://apps.apple.com/app/id6845607086\n🤖 Android: https://play.google.com/store/apps/details?id=com.bestfuneveningplan.superapp'; return '🎲 Found the perfect app for evenings with friends: BEEZOO Space. 15 games in one: Bluff Night, Pass the Word, chess, sudoku and more. One phone, the whole company plays!\n\n🗓 Let\'s play it together next time we meet! Install it now, it\'s free:\n\n🌐 Online: https://bfep.space\n🍏 iPhone: https://apps.apple.com/app/id6845607086\n🤖 Android: https://play.google.com/store/apps/details?id=com.bestfuneveningplan.superapp'; },
   };
 })();
 
@@ -4354,7 +4354,7 @@ async function refShare(prefix){
     /* v3.7.8: in the Android app WebView has no navigator.share → the system share sheet (WhatsApp, Telegram…) via @capacitor/share; text + Play link, the messenger shows the link preview */
     const NS=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Share;
     if(NS){await NS.share({title:"BEEZOO Space",text:text,dialogTitle:"BEEZOO Space"});return done()}
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text});return done()}
+    /* 3.8.0 share 3 links */
     if(navigator.share){await navigator.share({title:"BEEZOO Space",text:text});return done()}
   }catch(e){if(e&&(e.name==="AbortError"||/cancel/i.test(e.message||"")))return}
   /* fallback (no Web Share): copy the link best-effort and reward right away, not gated on the clipboard */
