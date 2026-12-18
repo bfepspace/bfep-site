@@ -1896,7 +1896,7 @@ const SFX=(()=>{
   let stopMusic=function(fade=1.2){ if(!musicOn) return; musicOn=false; clearInterval(musicTimer); if(ctx){ musicGain.gain.cancelScheduledValues(ctx.currentTime); musicGain.gain.setValueAtTime(musicGain.gain.value||.0001,ctx.currentTime); musicGain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+fade); } }
   /* --- background tracks (files in www/music/, see README there); synth loop is the fallback --- */
   const TRACKS=['music/track1','music/track2']; let audio=null, trackIdx=0, tracksOk=false, fadeId=null;
-  function makeAudio(){ if(audio) return audio; audio=new Audio(); audio.preload='auto'; audio.volume=0;
+  function makeAudio(){ if(audio) return audio; audio=new Audio(); audio.preload='auto'; audio.volume=0; /* v384-np */ try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:'BEEZOO Space',artist:'Party game music',album:'BEEZOO Space',artwork:[{src:new URL('../icon.png',location.href).href,sizes:'1024x1024',type:'image/png'}]}); navigator.mediaSession.setActionHandler('play',()=>{ try{ audio.play(); }catch(e){} }); navigator.mediaSession.setActionHandler('pause',()=>{ try{ audio.pause(); }catch(e){} }); } }catch(e){}
     audio.addEventListener('ended',()=>{ trackIdx=(trackIdx+1)%TRACKS.length; loadTrack(); if(musicOn) audio.play().catch(()=>{ musicOn=false; /* blocked without a tap: the next tap starts it again */ }); });
     audio.addEventListener('error',()=>{ if(audio.src.endsWith('.mp3')){ audio.src=TRACKS[trackIdx]+'.m4a'; audio.load(); if(musicOn) audio.play().catch(()=>{}); } else { tracksOk=false; if(musicOn){ audio.pause(); musicOn=false; startSynthLoop(); } } });
     audio.addEventListener('canplay',()=>{ tracksOk=true; });
@@ -2792,5 +2792,6 @@ function bzRes(o){try{const k="bz-tonight-res";let q=JSON.parse(localStorage.get
         goBack(); }catch(err){ try{ show(GAME.home); }catch(e2){} } });
 })();
 </script><!-- v384-step -->
+<script>/* v384-np11 */try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:'BEEZOO Space',artist:'Party game music',album:'BEEZOO Space',artwork:[{src:new URL('../icon.png',location.href).href,sizes:'1024x1024',type:'image/png'}]}); } }catch(e){}</script>
 </body>
 </html>
